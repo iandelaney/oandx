@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Noughts & Crosses: Neon Showdown</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="badge">NEON</div>
+      <div class="title">
+        <div class="h1">NOUGHTS &amp; CROSSES</div>
+        <div class="h2">You vs The App</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btnNew" class="btn btn-primary" title="Start a new game">NEW GAME</button>
+      <button id="btnMute" class="btn" title="Toggle sound">SOUND: ON</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="status">
+        <div class="status-left">
+          <div class="pill" id="turnPill">…</div>
+          <div class="meta" id="metaLine">Loading…</div>
+        </div>
+        <div class="score">
+          <div class="scorebox">
+            <div class="k">You</div>
+            <div class="v" id="scoreYou">0</div>
+          </div>
+          <div class="scorebox">
+            <div class="k">App</div>
+            <div class="v" id="scoreApp">0</div>
+          </div>
+          <div class="scorebox">
+            <div class="k">Draws</div>
+            <div class="v" id="scoreDraw">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="board" id="board" role="grid" aria-label="Tic tac toe board">
+        <button class="cell" data-i="0" aria-label="Cell 1"></button>
+        <button class="cell" data-i="1" aria-label="Cell 2"></button>
+        <button class="cell" data-i="2" aria-label="Cell 3"></button>
+        <button class="cell" data-i="3" aria-label="Cell 4"></button>
+        <button class="cell" data-i="4" aria-label="Cell 5"></button>
+        <button class="cell" data-i="5" aria-label="Cell 6"></button>
+        <button class="cell" data-i="6" aria-label="Cell 7"></button>
+        <button class="cell" data-i="7" aria-label="Cell 8"></button>
+        <button class="cell" data-i="8" aria-label="Cell 9"></button>
+      </div>
+
+      <div class="hint">
+        <span class="boom" aria-hidden="true">BAM!</span>
+        Tip: You’re randomly assigned <strong>X</strong> or <strong>O</strong> each game.
+      </div>
+    </section>
+
+    <section class="panel side">
+      <h3>How it works</h3>
+      <ul>
+        <li>Each game, the app flips a coin to decide who is <strong>X</strong> and who goes first.</li>
+        <li>The app plays smart (minimax), so it won’t fall for obvious traps.</li>
+        <li>Sound effects are generated in-browser (no audio files).</li>
+      </ul>
+
+      <div class="cta">
+        <div class="callout">WANT IT HARDER?</div>
+        <div class="small">It’s already optimal — best you can do is draw 😄</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Built for Vercel · Bright UI · Sound FX · No build step</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
